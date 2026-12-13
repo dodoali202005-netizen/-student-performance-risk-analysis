@@ -1,0 +1,22 @@
+{
+  "rows": 649,
+  "missing": 0,
+  "duplicates": 0,
+  "train": 519,
+  "test": 130,
+  "risk_thresholds": {
+    "High": [
+      0,
+      9
+    ],
+    "Medium": [
+      10,
+      14
+    ],
+    "Low": [
+      15,
+      20
+    ]
+  },
+  "sklearn": "1.8.0"
+}

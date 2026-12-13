@@ -1,0 +1,7 @@
+phase,variant,score,mean,std
+phase3,existing,f1_macro,0.5299371878371979,0.04804694800078682
+phase3,no_absences,f1_macro,0.5228514841769035,0.03718157242448387
+phase3,no_demographics,f1_macro,0.49772097739815796,0.03649538853223963
+phase4,existing,neg_root_mean_squared_error,-2.540927586595341,0.2482352673623683
+phase4,no_absences,neg_root_mean_squared_error,-2.5574348826889377,0.28712671354449293
+phase4,no_demographics,neg_root_mean_squared_error,-2.6153973903980514,0.2330107925510164

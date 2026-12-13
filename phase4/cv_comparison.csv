@@ -1,0 +1,9 @@
+scenario,model,cv_rmse,params
+main,Dummy,3.16803533712444,{}
+main,Ridge,1.284421896893251,{'model__alpha': 10}
+main,Random Forest,1.3021427250208812,"{'model__max_depth': None, 'model__max_features': 0.3}"
+main,Gradient Boosting,1.288538860889461,"{'model__max_depth': 1, 'model__n_estimators': 100}"
+early,Dummy,3.16803533712444,{}
+early,Ridge,2.6351251663963735,{'model__alpha': 100}
+early,Random Forest,2.540927586595341,"{'model__max_depth': 10, 'model__max_features': 0.3}"
+early,Gradient Boosting,2.6322813703025867,"{'model__max_depth': 2, 'model__n_estimators': 50}"

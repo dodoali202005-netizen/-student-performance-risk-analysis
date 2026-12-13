@@ -1,0 +1,4 @@
+question,answer,source
+How many students are in the dataset?,The dataset contains 649 students and 33 columns; 0 missing cells and 0 duplicate rows.,student-por.csv
+Which cluster has higher risk?,"Observed high-risk shares: cluster 0: 10.27%; cluster 1: 26.07%. These are descriptive groups, not individual judgments.",Phase5_Member5/results/assignments.csv
+Classification model accuracy,"main: Boosting, accuracy 88.46%, macro F1 84.58%, high-risk recall 65.00%; early: SVM, accuracy 56.15%, macro F1 50.39%, high-risk recall 40.00%.",phase3/metadata.json

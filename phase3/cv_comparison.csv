@@ -1,0 +1,13 @@
+scenario,model,cv_macro_f1,params
+main,Dummy,0.2610378675156003,{}
+main,Logistic,0.8437060202138438,"{'model__C': 1, 'model__class_weight': 'balanced', 'select': SelectPercentile(percentile=50)}"
+main,Tree,0.8566063110124602,"{'model__class_weight': 'balanced', 'model__max_depth': 3, 'select': SelectPercentile(percentile=50)}"
+main,Forest,0.8623547981763643,"{'model__class_weight': 'balanced', 'model__max_depth': 6, 'select': 'passthrough'}"
+main,SVM,0.8419412653646141,"{'model__C': 2, 'model__class_weight': 'balanced', 'select': 'passthrough'}"
+main,Boosting,0.8638518256479987,"{'model__max_depth': 2, 'model__n_estimators': 50, 'select': 'passthrough'}"
+early,Dummy,0.2610378675156003,{}
+early,Logistic,0.5119925124744287,"{'model__C': 0.1, 'model__class_weight': 'balanced', 'select': SelectPercentile(percentile=50)}"
+early,Tree,0.46926212314049387,"{'model__class_weight': None, 'model__max_depth': 6, 'select': SelectPercentile(percentile=50)}"
+early,Forest,0.4993487821598122,"{'model__class_weight': 'balanced', 'model__max_depth': 6, 'select': 'passthrough'}"
+early,SVM,0.5299371878371979,"{'model__C': 2, 'model__class_weight': 'balanced', 'select': 'passthrough'}"
+early,Boosting,0.47283905177314056,"{'model__max_depth': 2, 'model__n_estimators': 100, 'select': 'passthrough'}"

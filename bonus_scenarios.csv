@@ -1,0 +1,4 @@
+change,original_input,original_grade,modified_grade,original_risk,modified_risk,original_cluster,modified_cluster
+{'studytime': 4},{'studytime': 2},11.888775218012347,12.144918998939024,Medium,Medium,0,0
+{'absences': 0},{'absences': 4},11.888775218012347,12.267835255197383,Medium,Medium,0,0
+{'schoolsup': 'no'},{'schoolsup': 'yes'},11.888775218012347,12.614418208586146,Medium,Low,0,0

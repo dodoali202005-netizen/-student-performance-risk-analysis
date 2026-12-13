@@ -1,0 +1,50 @@
+{
+  "features": [
+    "studytime",
+    "failures",
+    "absences",
+    "traveltime",
+    "famrel",
+    "freetime",
+    "goout",
+    "Dalc",
+    "Walc"
+  ],
+  "transform": "log1p absences before pipeline",
+  "risk_definition": {
+    "High Risk": "0-9",
+    "Medium Risk": "10-14",
+    "Low Risk": "15-20"
+  },
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "joblib": "1.5.3",
+  "kmeans": {
+    "scale": "standard",
+    "algorithm": "KMeans",
+    "k": 2,
+    "silhouette": 0.1958113826960491,
+    "DB": 2.145196763763981,
+    "CH": 95.26892911222131,
+    "min_size": 162
+  },
+  "hierarchical": {
+    "scale": "standard",
+    "algorithm": "ward",
+    "k": 2,
+    "silhouette": 0.13466465662077437,
+    "DB": 2.6314317227064334,
+    "CH": 64.97862193781293,
+    "min_size": 185
+  },
+  "test_silhouette": 0.20941334832786285,
+  "pca_variance": [
+    0.2295160610773148,
+    0.14642946521827457
+  ],
+  "stability": {
+    "Hierarchical": 0.3769116844451156,
+    "KMeans": 0.9100572395217738
+  }
+}
