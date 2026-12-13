@@ -155,7 +155,7 @@ Latest local verification:
 
 Platform: Streamlit Community Cloud.
 
-Public application URL: Pending deployment.
+Public application URL: https://student-performance-risk-analysis.streamlit.app/
 
 ## Responsible Use
 
@@ -168,3 +168,4 @@ Do not upload private student records to the public demonstration.
 AIE323 - Data Mining
 Student Academic Performance & Risk Analysis
 Academic Year 2026-2027
+
