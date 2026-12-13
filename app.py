@@ -63,18 +63,27 @@ if page=='Individual prediction':
   except Exception as e: st.error(str(e))
 if page=='Batch prediction':
  st.header('Batch prediction')
- st.download_button('Download input template',schema[cols].head(1).to_csv(index=False),'student_template.csv')
+ st.download_button('Download input template',schema[cols].head(1).to_csv(index=False),f'student_template_{scenario}.csv')
  f=st.file_uploader('Upload CSV with required raw columns',type='csv')
  if f and st.button('Run batch prediction'):
   try:
-   data=pd.read_csv(f); assert 0<len(data)<=10000,'Upload 1–10,000 rows'; result=predict(data,scenario); st.dataframe(result); st.download_button('Download predictions',result.to_csv(index=False),'predictions.csv')
+   data=pd.read_csv(f)
+   if len(data.columns)==1 and ';' in str(data.columns[0]):
+    f.seek(0); data=pd.read_csv(f,sep=';')
+   data.columns=data.columns.astype(str).str.strip()
+   assert 0<len(data)<=10000,'Upload 1–10,000 rows'
+   effective_scenario=scenario
+   if scenario=='main' and ('G1' not in data.columns or 'G2' not in data.columns or data['G1'].isna().all() or data['G2'].isna().all()):
+    effective_scenario='early'
+    st.info('Prior grades (G1, G2) were not found in the uploaded CSV; running predictions using the Without prior grades (early) mode.')
+   result=predict(data,effective_scenario); st.dataframe(result); st.download_button('Download predictions',result.to_csv(index=False),'predictions.csv')
   except Exception as e: st.error(str(e))
 if page=='Model & group analytics':
  st.header('Model & group analytics')
  cm=json.loads((ROOT/'phase3/metadata.json').read_text())[scenario]; rm=json.loads((ROOT/'phase4/metadata.json').read_text())[scenario]
  x,y,z=st.columns(3); x.metric('Holdout macro F1',f'{cm["test_macro_f1"]:.1%}'); y.metric('High-risk recall',f'{cm["high_recall"]:.1%}'); z.metric('Grade RMSE',f'{rm["RMSE"]:.2f}')
  left,right=st.columns(2); left.image(str(ROOT/f'phase3/{scenario}_confusion.png'),caption='Confusion matrix'); right.image(str(ROOT/f'quality/phase3_{scenario}_importance.png'),caption='Classification feature importance')
- groups=pd.read_csv(ROOT/'Phase5_Member5/results/assignments.csv'); st.subheader('Behavioral groups · PCA projection'); groups['Group']=groups.cluster.map({0:'Group 0',1:'Group 1'}); st.altair_chart(alt.Chart(groups).mark_circle(size=65,opacity=.75).encode(x='PC1:Q',y='PC2:Q',color=alt.Color('Group:N',scale=alt.Scale(domain=['Group 0','Group 1'],range=['#7541c8','#e56ca8'])),tooltip=['Group','PC1','PC2']),use_container_width=True); st.subheader('Observed mean final grade by group'); st.bar_chart(groups.groupby('Group').G3.mean(),color='#a45bd2'); st.dataframe(pd.read_csv(ROOT/'Phase5_Member5/results/profiles.csv')); st.dataframe(pd.read_csv(ROOT/'Phase5_Member5/results/integrated_audit.csv')); st.caption('Silhouette 0.196: weak separation. Historical holdout is not independent external validation.')
+ groups=pd.read_csv(ROOT/'Phase5_Member5/results/assignments.csv'); st.subheader('Behavioral groups · PCA projection'); groups['Group']=groups.cluster.map({0:'Group 0',1:'Group 1'}); st.altair_chart(alt.Chart(groups).mark_circle(size=65,opacity=.75).encode(x='PC1:Q',y='PC2:Q',color=alt.Color('Group:N',scale=alt.Scale(domain=['Group 0','Group 1'],range=['#7541c8','#e56ca8'])),tooltip=['Group','PC1','PC2']),width='stretch',alt='PCA projection of behavioral student groups'); st.subheader('Observed mean final grade by group'); st.bar_chart(groups.groupby('Group').G3.mean(),color='#a45bd2'); st.dataframe(pd.read_csv(ROOT/'Phase5_Member5/results/profiles.csv')); st.dataframe(pd.read_csv(ROOT/'Phase5_Member5/results/integrated_audit.csv')); st.caption('Silhouette 0.196: weak separation. Historical holdout is not independent external validation.')
 if page=='Smart assistant':
  st.header('Smart assistant')
  from bonus import answer, simulate
@@ -100,6 +109,6 @@ if page=='What-if simulator':
  if st.button('Compare scenarios'):
   try:
    changes={'studytime':study,'absences':absence,'schoolsup':support}; result=simulate(original,changes,scenario)
-   st.dataframe(pd.DataFrame({'Original':{k:original[k] for k in changes},'Modified':changes})); st.dataframe(result); st.altair_chart(alt.Chart(result['grade_estimate'].rename_axis('Scenario').reset_index()).mark_bar(cornerRadiusTopLeft=8,cornerRadiusTopRight=8).encode(x=alt.X('Scenario:N',sort=['Original','Modified'],axis=alt.Axis(labelAngle=0)),y=alt.Y('grade_estimate:Q',scale=alt.Scale(domain=[0,20]),title='Estimated grade / 20'),color=alt.Color('Scenario:N',scale=alt.Scale(domain=['Original','Modified'],range=['#a98adf','#e56ca8'])),tooltip=['Scenario','grade_estimate']),use_container_width=True); st.metric('Grade estimate change',f'{result.grade_estimate.iloc[1]-result.grade_estimate.iloc[0]:+.2f}')
+   st.dataframe(pd.DataFrame({'Original':{k:original[k] for k in changes},'Modified':changes}).astype(str)); st.dataframe(result); st.altair_chart(alt.Chart(result['grade_estimate'].rename_axis('Scenario').reset_index()).mark_bar(cornerRadiusTopLeft=8,cornerRadiusTopRight=8).encode(x=alt.X('Scenario:N',sort=['Original','Modified'],axis=alt.Axis(labelAngle=0)),y=alt.Y('grade_estimate:Q',scale=alt.Scale(domain=[0,20]),title='Estimated grade / 20'),color=alt.Color('Scenario:N',scale=alt.Scale(domain=['Original','Modified'],range=['#a98adf','#e56ca8'])),tooltip=['Scenario','grade_estimate']),width='stretch',alt='Comparison of original and modified grade estimates'); st.metric('Grade estimate change',f'{result.grade_estimate.iloc[1]-result.grade_estimate.iloc[0]:+.2f}')
    st.warning('Hypothetical model sensitivity, not evidence that an intervention causes a grade or risk change. Absences may only be available later in the term.')
   except Exception as exc: st.error(str(exc))
