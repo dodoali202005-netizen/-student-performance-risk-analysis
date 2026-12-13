@@ -25,6 +25,8 @@ st.markdown("""<style>
 .hero {background:linear-gradient(115deg,#6633b3,#9854d0,#ce64a5);color:white;padding:32px;border-radius:26px;margin-bottom:22px;box-shadow:0 12px 32px #7541c840;animation:appear .5s ease-out;}
 .hero h1 {color:white;margin:0;font-size:2.3rem;}.hero p {color:#fff1fb;margin:8px 0 0;}.hero small {letter-spacing:2px;}
 [data-testid="stForm"],[data-testid="stFileUploader"] {background:#ffffffa8;border-radius:20px;border-color:#e2c8f6;}
+[data-testid="stFileUploader"] {padding:12px 16px;}
+[data-testid="stMain"] [data-testid="stWidgetLabel"],[data-testid="stMain"] [data-testid="stWidgetLabel"] *,[data-testid="stMain"] [data-testid="stForm"] label,[data-testid="stMain"] [data-testid="stForm"] label *,[data-testid="stMain"] [data-testid="stFileUploader"] > label,[data-testid="stMain"] [data-testid="stFileUploader"] > label *,[data-testid="stMain"] [data-testid="stRadio"] label *,[data-testid="stMain"] [data-testid="stCaptionContainer"],[data-testid="stMain"] [data-testid="stCaptionContainer"] *,[data-testid="stMain"] [data-testid="stImageCaption"],[data-testid="stMain"] [data-testid="stImageCaption"] * {color:#4a4a55 !important;}
 [data-testid="stHeading"] h2,[data-testid="stHeading"] h3 {color:#65339e;}
 @media(prefers-reduced-motion:reduce){*,*::after {animation:none!important;transition:none!important;}}
 </style><div class="hero"><small>AIE323 · DATA MINING · RESEARCH PROTOTYPE</small><h1>✦ Student Performance Explorer</h1><p>Academic risk · Grade estimates · Behavioral insights</p></div>""",unsafe_allow_html=True)
