@@ -169,3 +169,6 @@ AIE323 - Data Mining
 Student Academic Performance & Risk Analysis
 Academic Year 2026-2027
 
+## Project Demo Video
+
+[Watch the Application Demo](https://drive.google.com/file/d/1qrHO9ARvk7T5NRqpmFTXNDtc0PBAEOGz/view?usp=sharing)
